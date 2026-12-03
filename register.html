@@ -1,0 +1,102 @@
+<!DOCTYPE html> <!-- بيعرّف المتصفح إن الملف ده HTML5 -->
+<html lang="en"> <!-- بداية الصفحة، واللغة إنجليزي -->
+<head> <!-- بداية الجزء اللي فيه إعدادات الصفحة (مش بيظهر للمستخدم) -->
+<meta charset="UTF-8"> <!-- ترميز الحروف UTF-8 عشان الرموز والحروف تظهر صح -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- يخلي الصفحة تظبط على عرض شاشة الموبايل -->
+<title>Create account · Echo Hospital</title> <!-- العنوان اللي بيظهر في تبويب المتصفح -->
+<link rel="stylesheet" href="style.css"> <!-- بيربط ملف التنسيق style.css بالصفحة -->
+<script src="auth.js"></script> <!-- نظام الحسابات -->
+<script src="app.js"></script> <!-- الدارك مود واللغة والحجوزات -->
+</head> <!-- نهاية جزء الإعدادات -->
+<body> <!-- بداية المحتوى اللي بيظهر في الصفحة -->
+<header class="site-header"> <!-- الهيدر (الشريط العلوي) -->
+  <div class="container nav"> <!-- حاوية بتوسّط المحتوى وبترتبه جنب بعض -->
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Echo</a> <!-- لوجو (علامة +) واسم Echo، وبيرجّعك للصفحة الرئيسية -->
+  </div> <!-- نهاية حاوية الهيدر -->
+</header> <!-- نهاية الهيدر -->
+<main class="container"> <!-- المحتوى الرئيسي للصفحة جوه حاوية متوسّطة -->
+<section class="auth-split"> <!-- الصفحة نصفين: لوحة زرقا + الفورم -->
+  <aside class="auth-panel"> <!-- اللوحة الزرقا (الشمال) -->
+    <div class="auth-panel-inner"> <!-- محتوى اللوحة -->
+      <span class="auth-badge">Echo Hospital</span> <!-- شارة صغيرة -->
+      <h2>Book a hospital bed <span class="rotator" id="rotator" data-words='["in minutes","with no queues","with no calls"]'>in minutes</span></h2> <!-- عنوان فيه كلمة بتتغير -->
+      <p>Echo lets you book a hospital bed online. Choose a department, pick a bed and get your admission ticket.</p> <!-- شرح الموقع -->
+      <ul class="auth-points"> <!-- مميزات الموقع -->
+        <li>Pick a department and a bed in a few clicks</li>
+        <li>Get an admission ticket with a QR code</li>
+        <li>No queues and no phone calls</li>
+      </ul> <!-- نهاية المميزات -->
+    </div>
+  </aside> <!-- نهاية اللوحة -->
+  <div class="auth-side"> <!-- جزء الفورم (اليمين) -->
+    <form class="auth-form" id="registerForm"> <!-- فورم إنشاء الحساب -->
+      <h1>Create your account</h1> <!-- عنوان الفورم -->
+      <p class="muted auth-sub">It takes less than a minute.</p> <!-- جملة صغيرة -->
+      <label class="field"> <!-- حقل الاسم -->
+        <span>Full name</span>
+        <input type="text" name="name" placeholder="Ahmed Hassan" autocomplete="name" required>
+      </label>
+      <label class="field"> <!-- حقل الإيميل -->
+        <span>Email</span>
+        <input type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+      </label>
+      <div class="field"> <!-- حقل الباسورد -->
+        <label class="cap" for="password">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+          <button class="pw-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 19C5.6 19 2 12 2 12a18.4 18.4 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg></button> <!-- زرار العين: إظهار/إخفاء الباسورد -->
+        </div>
+        <div class="strength" id="strength" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div> <!-- شريط قوة الباسورد -->
+        <small class="strength-text" id="strengthText">Use 8+ characters with letters, numbers and symbols.</small> <!-- كلمة توضح القوة -->
+        <small class="caps-warning" id="capsWarn" hidden>Caps Lock is on</small> <!-- تنبيه Caps Lock -->
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p> <!-- رسالة الخطأ -->
+      <button class="btn" type="submit">Create account</button> <!-- زرار إنشاء الحساب -->
+      <p class="muted center">Already registered? <a href="index.html">Sign in</a></p> <!-- لينك الدخول -->
+    </form> <!-- نهاية الفورم -->
+  </div> <!-- نهاية جزء الفورم -->
+</section> <!-- نهاية الصفحة النصفين -->
+</main> <!-- نهاية المحتوى الرئيسي -->
+<footer class="site-footer"> <!-- الفوتر (الشريط السفلي) -->
+  <div class="container"> <!-- حاوية بتوسّط محتوى الفوتر -->
+    <p><strong>Echo</strong> · Tech <a href="support.html">Support</a>: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · 01068864274</p> <!-- بيانات الدعم الفني؛ كلمة Support لينك لصفحة الدعم، والإيميل بيفتح برنامج البريد -->
+    <p>Inquiries: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · Hotline: <strong>19000</strong></p> <!-- بيانات الاستفسارات والخط الساخن -->
+  </div> <!-- نهاية حاوية الفوتر -->
+</footer> <!-- نهاية الفوتر -->
+<script src="authui.js"></script> <!-- اللمسات التفاعلية -->
+<script> // منطق صفحة إنشاء الحساب
+  (function () {
+  const form = document.getElementById('registerForm'); // الفورم
+  const box = document.getElementById('formError'); // رسالة الخطأ
+  const btn = form.querySelector('button[type=submit]'); // زرار الإنشاء
+  const bar = document.getElementById('strength'); // شريط القوة
+  const txt = document.getElementById('strengthText'); // نص القوة
+  const names = ['Use 8+ characters with letters, numbers and symbols.', 'Weak password', 'Fair password', 'Good password', 'Strong password']; // نصوص المستويات
+  form.password.addEventListener('input', function () { // لما يكتب الباسورد
+  const v = form.password.value; // الباسورد
+  let p = 0; // النقاط
+  if (v.length >= 8) { p++; } // 8 حروف
+  if (v.length >= 12) { p++; } // 12 حرف
+  if (/[a-z]/.test(v) && /[A-Z]/.test(v)) { p++; } // حروف كبيرة وصغيرة
+  if (/\d/.test(v)) { p++; } // أرقام
+  if (/[^A-Za-z0-9]/.test(v)) { p++; } // رموز
+  const level = v ? (p <= 1 ? 1 : p === 2 ? 2 : p === 3 ? 3 : 4) : 0; // المستوى من 0 لـ 4
+  bar.setAttribute('data-level', level); // نلوّن الشريط
+  txt.textContent = names[level]; // نكتب النص
+  });
+  form.addEventListener('input', function () { box.hidden = true; }); // نخفي الخطأ أول ما يكتب
+  form.addEventListener('submit', function (e) { // لما يضغط Create account
+  e.preventDefault(); // نمنع الإرسال العادي
+  if (btn.disabled) { return; }
+  if (!Echo.validEmail(form.email.value)) { box.textContent = Echo.EMAIL_ERR; box.hidden = false; EchoUI.shake(form); form.email.focus(); return; } // نتحقق من شكل الإيميل
+  EchoUI.busy(btn, true, 'Creating account…'); // شكل "جاري الإنشاء"
+  setTimeout(function () { // تأخير بسيط
+  const r = EchoAuth.register(form.name.value, form.email.value, form.password.value); // نسجّل الحساب
+  if (r.ok) { location.href = 'index.html?registered=1'; } // اتسجل: نرجّعه لصفحة الدخول
+  else { EchoUI.busy(btn, false); box.textContent = r.error; box.hidden = false; EchoUI.shake(form); } // خطأ: نعرضه ونهزّ
+  }, 450);
+  });
+  })();
+</script>
+</body> <!-- نهاية محتوى الصفحة -->
+</html> <!-- نهاية ملف الـ HTML -->

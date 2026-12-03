@@ -1,0 +1,915 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"); /* بيحمّل خطوط Inter و Space Grotesk من جوجل */
+
+:root { /* المتغيرات العامة اللي بنستخدمها في الملف كله */
+  --navy: #12365A; /* كحلي: لون النص الأساسي */
+  --ink: #0B2A47; /* كحلي غامق: للعناوين والفوتر */
+  --blue: #2F8FD8; /* الأزرق الرئيسي: الأزرار واللينكات */
+  --sky: #5BB5F0; /* أزرق سماوي: للحدود والتمييز */
+  --tint: #E3F2FD; /* أزرق فاتح جداً: خلفيات خفيفة */
+  --tint2: #CFE6F8; /* أزرق فاتح أغمق شوية: خلفية الأسرّة */
+  --bg: #F7FBFF; /* لون خلفية الصفحة */
+  --line: #DDE5EC; /* لون الحدود والخطوط الفاصلة */
+  --muted: #4A6D8C; /* لون النص الهادي/الثانوي */
+  --faint: #8AA0B4; /* لون باهت: placeholder والعناصر المعطلة */
+  --white: #fff; /* أبيض */
+  --radius: 14px; /* درجة استدارة الكروت */
+}
+
+* { /* بيطبق على كل العناصر */
+  box-sizing: border-box /* الـ padding والـ border بيتحسبوا جوه عرض العنصر */
+}
+
+html { /* العنصر الجذر */
+  scroll-behavior: smooth /* سكرول ناعم لما تضغط على لينك داخلي */
+}
+
+body { /* جسم الصفحة */
+  margin: 0; /* شيل الهوامش الافتراضية */
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* الخط الأساسي وبدائله */
+  background: var(--bg); /* خلفية الصفحة */
+  color: var(--navy); /* لون النص الافتراضي */
+  line-height: 1.5; /* المسافة بين السطور */
+  min-height: 100vh; /* أقل ارتفاع = ارتفاع الشاشة كلها */
+  display: flex; /* فليكس عشان الفوتر ينزل لتحت */
+  flex-direction: column /* العناصر ورا بعض بشكل عمودي */
+}
+
+main { /* المحتوى الرئيسي */
+  flex: 1; /* ياخد كل المساحة الفاضية ويزق الفوتر لآخر الصفحة */
+  padding-top: 28px; /* مسافة من فوق */
+  padding-bottom: 48px /* مسافة من تحت */
+}
+
+.container { /* حاوية بتحدد عرض المحتوى */
+  width: min(1080px, 100% - 32px); /* العرض أقصاه 1080 وبيسيب 16px من كل جنب */
+  margin-inline: auto /* توسيط أفقي */
+}
+
+h1, /* العنوان الرئيسي */
+h2, /* العنوان الفرعي */
+h3, /* العنوان الأصغر */
+.brand, /* اسم الموقع/اللوجو */
+.dept-count { /* رقم الأسرّة في كارت القسم */
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif; /* خط العناوين */
+  color: var(--ink); /* لون كحلي غامق */
+  margin: 0 /* بدون هوامش */
+}
+
+h1 { /* العنوان الرئيسي */
+  font-size: clamp(1.5rem, 3vw, 2rem); /* حجم متجاوب بين 1.5 و 2rem */
+  margin-bottom: 20px; /* مسافة تحته */
+  display: flex; /* ترتيب العناصر جنب بعض */
+  gap: 12px; /* مسافة بينهم */
+  align-items: center; /* توسيط رأسي */
+  flex-wrap: wrap /* لو مفيش مكان ينزلوا سطر جديد */
+}
+
+h2 { /* العنوان الفرعي */
+  font-size: 1.15rem; /* حجم الخط */
+  margin-bottom: 12px /* مسافة تحته */
+}
+
+h3 { /* العنوان الأصغر */
+  font-size: 1.05rem; /* حجم الخط */
+  margin-bottom: 6px /* مسافة تحته */
+}
+
+a { /* اللينكات */
+  color: var(--blue) /* لونها أزرق */
+}
+
+p { /* الفقرات */
+  margin: 0 0 8px /* مسافة 8px تحت الفقرة بس */
+}
+
+.muted { /* نص ثانوي هادي */
+  color: var(--muted); /* لون رمادي مزرق */
+  font-size: .9rem /* حجم أصغر شوية */
+}
+
+.center { /* كلاس للتوسيط */
+  text-align: center /* النص في النص */
+}
+
+[hidden] { /* أي عنصر عليه خاصية hidden */
+  display: none !important /* يتخبّى فعلاً حتى لو له display تاني */
+}
+
+/* header done */
+
+.nav { /* شريط الهيدر */
+  display: flex; /* فليكس */
+  justify-content: center; /* توسيط المحتوى أفقياً */
+  padding-block: 14px /* مسافة من فوق وتحت */
+}
+
+.brand { /* اللوجو + الاسم */
+  display: flex; /* ترتيب جنب بعض */
+  align-items: center; /* توسيط رأسي */
+  gap: 10px; /* مسافة بين الأيقونة والاسم */
+  font-size: 1.5rem; /* حجم الخط */
+  font-weight: 700; /* خط عريض */
+  text-decoration: none; /* شيل الخط التحتاني من اللينك */
+  color: var(--ink) /* لون كحلي غامق */
+}
+
+.logo { /* أيقونة اللوجو (مربع أزرق) */
+  width: 30px; /* العرض */
+  height: 30px; /* الارتفاع */
+  border-radius: 9px; /* حواف مدورة */
+  background: var(--blue); /* خلفية زرقا */
+  position: relative; /* عشان العناصر الداخلية تتوضع بالنسبة له */
+  display: inline-block /* يتصرف كعنصر inline له أبعاد */
+}
+
+.logo::before, /* عنصر وهمي قبل اللوجو (الخط الأفقي) */
+.logo::after { /* عنصر وهمي بعد اللوجو (الخط الرأسي) */
+  content: ""; /* محتوى فاضي لازم عشان يظهر */
+  position: absolute; /* موضع مطلق جوه اللوجو */
+  background: #fff; /* لونه أبيض */
+  border-radius: 2px; /* حواف مدورة خفيفة */
+  inset: 0; /* بيمدّه لكل الجوانب */
+  margin: auto /* مع العرض والارتفاع بيتوسط (يعمل علامة +) */
+}
+
+.logo::before { /* الخط الأفقي في علامة + */
+  width: 16px; /* طويل */
+  height: 5px /* رفيع */
+}
+
+.logo::after { /* الخط الرأسي في علامة + */
+  width: 5px; /* رفيع */
+  height: 16px /* طويل */
+}
+
+/* footer done*/
+.site-footer { /* الفوتر */
+  background: var(--ink); /* خلفية كحلي غامق */
+  color: var(--tint2); /* لون النص أزرق فاتح */
+  padding-block: 20px; /* مسافة من فوق وتحت */
+  font-size: .85rem; /* خط صغير */
+  text-align: center /* توسيط النص */
+}
+
+.site-footer p { /* الفقرات جوه الفوتر */
+  margin: 2px 0 /* مسافات صغيرة بين السطور */
+}
+
+.site-footer a { /* اللينكات في الفوتر */
+  color: var(--sky) /* أزرق سماوي */
+}
+
+.site-footer strong { /* الكلام العريض في الفوتر */
+  color: #fff /* أبيض */
+}
+
+/* steps done*/
+.steps { /* شريط خطوات الحجز */
+  list-style: none; /* شيل النقط من القائمة */
+  display: flex; /* الخطوات جنب بعض */
+  gap: 8px; /* مسافة بين الخطوات */
+  padding: 0; /* شيل الـ padding الافتراضي */
+  margin: 0 0 24px; /* مسافة 24px تحت الشريط */
+  flex-wrap: wrap /* تنزل سطر جديد لو الشاشة ضيقة */
+}
+
+.steps li { /* كل خطوة */
+  display: flex; /* الرقم والنص جنب بعض */
+  align-items: center; /* توسيط رأسي */
+  gap: 8px; /* مسافة بين الرقم والنص */
+  font-size: .85rem; /* حجم الخط */
+  color: var(--faint); /* لون باهت (خطوة لسه ماجتش) */
+  font-weight: 500; /* سمك متوسط */
+  background: var(--white); /* خلفية بيضا */
+  border: 1px solid var(--line); /* حدود خفيفة */
+  padding-block: 6px; padding-inline: 6px 14px; /* مسافات داخلية */
+  border-radius: 999px /* شكل كبسولة */
+}
+
+.steps span { /* دايرة رقم الخطوة */
+  width: 24px; /* العرض */
+  height: 24px; /* الارتفاع */
+  border-radius: 50%; /* دايرة */
+  display: grid; /* جريد عشان نوسّط الرقم */
+  place-items: center; /* الرقم في نص الدايرة */
+  background: var(--line); /* خلفية رمادي فاتح */
+  color: var(--muted); /* لون الرقم */
+  font-size: .78rem; /* حجم الرقم */
+  font-weight: 600 /* خط عريض */
+}
+
+.steps li.done { /* خطوة خلصت */
+  color: var(--muted) /* نصها أغمق من الباهت */
+}
+
+.steps li.done span { /* دايرة الخطوة المنتهية */
+  background: var(--tint2); /* خلفية زرقا فاتحة */
+  color: var(--navy) /* رقم كحلي */
+}
+
+.steps li.current { /* الخطوة الحالية */
+  color: var(--navy); /* نص كحلي */
+  border-color: var(--sky); /* حدود سماوي */
+  background: var(--tint) /* خلفية زرقا فاتحة */
+}
+
+.steps li.current span { /* دايرة الخطوة الحالية */
+  background: var(--blue); /* خلفية زرقا */
+  color: #fff /* رقم أبيض */
+}
+
+/* cards, buttons, fields done*/
+.card { /* الكارت (صندوق أبيض) */
+  background: var(--white); /* خلفية بيضا */
+  border: 1px solid var(--line); /* حدود خفيفة */
+  border-radius: var(--radius); /* حواف مدورة */
+  padding: 24px; /* مسافة داخلية */
+  box-shadow: 0 6px 24px rgba(18, 54, 90, .05) /* ظل ناعم جداً */
+}
+
+.pill { /* كبسولة صغيرة (badge) */
+  background: var(--tint); /* خلفية زرقا فاتحة */
+  color: var(--blue); /* نص أزرق */
+  font-family: Inter, sans-serif; /* خط Inter */
+  font-size: .85rem; /* حجم صغير */
+  font-weight: 600; /* عريض */
+  padding: 4px 12px; /* مسافة داخلية */
+  border-radius: 999px /* شكل كبسولة */
+}
+
+.btn { /* الزرار الأساسي */
+  display: inline-block; /* ياخد أبعاد ويتحط في سطر */
+  background: var(--blue); /* خلفية زرقا */
+  color: #fff; /* نص أبيض */
+  border: 0; /* من غير حدود */
+  border-radius: 10px; /* حواف مدورة */
+  padding: 13px 22px; /* مسافة داخلية */
+  font: 600 1rem Inter, sans-serif; /* سمك + حجم + خط في سطر واحد */
+  cursor: pointer; /* مؤشر إيد عند المرور */
+  text-align: center; /* نص في النص */
+  text-decoration: none; /* من غير خط تحتاني (لو لينك) */
+  transition: .15s; /* انتقال ناعم للتغييرات */
+  width: 100% /* بياخد العرض كله */
+}
+
+.btn:hover { /* لما الماوس يعدي على الزرار */
+  background: #2479bb /* أزرق أغمق */
+}
+
+.btn:focus-visible { /* لما الزرار ياخد فوكس بالكيبورد */
+  outline: 3px solid var(--sky); /* إطار سماوي واضح */
+  outline-offset: 2px /* مسافة بين الإطار والزرار */
+}
+
+.btn-ghost { /* زرار ثانوي فاتح */
+  background: var(--tint); /* خلفية زرقا فاتحة */
+  color: var(--navy); /* نص كحلي */
+  width: auto /* عرضه على قد المحتوى */
+}
+
+.btn-ghost:hover { /* ماوس على الزرار الفاتح */
+  background: var(--tint2) /* خلفية أغمق شوية */
+}
+
+.field { /* مجموعة حقل (عنوان + إدخال) */
+  display: flex; /* فليكس */
+  flex-direction: column; /* عمودي: العنوان فوق الحقل */
+  gap: 6px; /* مسافة بينهم */
+  margin-bottom: 16px /* مسافة تحت الحقل */
+}
+
+.field span { /* عنوان الحقل */
+  font-size: .78rem; /* خط صغير */
+  font-weight: 600; /* عريض */
+  color: var(--muted); /* لون هادي */
+  text-transform: uppercase; /* حروف كبيرة */
+  letter-spacing: .04em /* مسافة بسيطة بين الحروف */
+}
+
+input[type=text], /* حقل نص */
+input[type=email], /* حقل إيميل */
+input[type=password], /* حقل باسورد */
+input[type=tel], /* حقل تليفون */
+input[type=number], /* حقل رقم */
+select { /* القائمة المنسدلة */
+  font: 500 1rem Inter, sans-serif; /* الخط والحجم والسمك */
+  color: var(--navy); /* لون النص المكتوب */
+  background: var(--bg); /* خلفية فاتحة */
+  border: 1px solid var(--line); /* حدود خفيفة */
+  border-radius: 10px; /* حواف مدورة */
+  padding: 12px 14px; /* مسافة داخلية */
+  width: 100%; /* عرض كامل */
+  transition: .15s /* انتقال ناعم */
+}
+
+input::placeholder { /* النص الإرشادي جوه الحقل */
+  color: var(--faint) /* لون باهت */
+}
+
+input:focus, /* لما تضغط على الحقل */
+select:focus { /* أو القائمة */
+  outline: none; /* شيل الإطار الافتراضي */
+  border-color: var(--blue); /* حدود زرقا */
+  box-shadow: 0 0 0 3px var(--tint2); /* هالة زرقا حوالين الحقل */
+  background: #fff /* خلفية بيضا */
+}
+
+/* قسم صفحة تسجيل الدخول متعطل (متحول لكومنت) - هتفعله بعدين
+auth later
+.auth{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin-top:16px}
+.auth-hero{text-align:center;background:var(--tint);border-radius:var(--radius);padding:32px 24px}
+.auth-hero img{max-width:340px;width:100%;height:auto}
+.auth-hero p{color:var(--muted)}
+.auth-form h1{margin-bottom:22px}*/
+
+
+/* departments done*/
+.grid-3 { /* شبكة 3 أعمدة */
+  display: grid; /* جريد */
+  grid-template-columns: repeat(3, 1fr); /* 3 أعمدة متساوية */
+  gap: 18px /* مسافة بين العناصر */
+}
+
+.grid-2 { /* شبكة عمودين */
+  display: grid; /* جريد */
+  grid-template-columns: repeat(2, 1fr); /* عمودين متساويين */
+  gap: 18px /* مسافة بين العناصر */
+}
+
+.dept { /* كارت القسم */
+  display: flex; /* فليكس */
+  flex-direction: column; /* المحتوى عمودي */
+  gap: 2px; /* مسافة صغيرة بين العناصر */
+  text-decoration: none; /* من غير خط تحتاني */
+  color: var(--navy); /* لون النص */
+  transition: .2s /* انتقال ناعم */
+}
+
+.dept:hover, /* ماوس على الكارت */
+.dept:focus-visible { /* أو فوكس كيبورد */
+  transform: translateY(-3px); /* الكارت يطلع لفوق شوية */
+  border-color: var(--sky); /* حدود سماوي */
+  box-shadow: 0 12px 28px rgba(47, 143, 216, .18); /* ظل أزرق أكبر */
+  outline: none /* شيل الإطار الافتراضي */
+}
+
+.dept-count { /* رقم كبير في الكارت */
+  font-size: 2.4rem; /* حجم كبير */
+  font-weight: 700; /* عريض */
+  color: var(--blue); /* أزرق */
+  line-height: 1 /* ارتفاع السطر = حجم الخط */
+}
+
+.dept-name { /* اسم القسم */
+  font-weight: 600; /* عريض نسبياً */
+  font-size: 1.1rem; /* حجم الخط */
+  margin-top: 6px /* مسافة من فوق */
+}
+
+.dept-cta { /* نص الدعوة للضغط */
+  color: var(--muted); /* لون هادي */
+  font-size: .9rem /* حجم صغير */
+}
+
+.dept-cta u { /* الكلمة المسطرة جوه النص */
+  color: var(--blue); /* أزرق */
+  font-weight: 600 /* عريض */
+}
+
+/* beds done */
+.booking { /* صفحة الحجز: عمودين */
+  display: grid; /* جريد */
+  grid-template-columns: 1fr 280px; /* عمود مرن + عمود جانبي 280px */
+  gap: 32px /* مسافة بين العمودين */
+}
+
+.bed-grid { /* شبكة الأسرّة */
+  display: grid; /* جريد */
+  grid-template-columns: repeat(10, 1fr); /* 10 أسرّة في الصف */
+  gap: 8px /* مسافة بينهم */
+}
+
+.bed-in { /* radio السرير */
+  position: absolute;
+  opacity: 0;
+  pointer-events: none
+}
+
+.bed { /* مربع السرير الظاهر */
+  aspect-ratio: 1; /* مربع (العرض = الارتفاع) */
+  display: grid; /* جريد */
+  place-items: center; /* الرقم في النص */
+  border-radius: 10px; /* حواف مدورة */
+  background: var(--tint2); /* خلفية السرير المتاح */
+  color: var(--navy); /* لون الرقم */
+  font-weight: 600; /* عريض */
+  cursor: pointer; /* مؤشر إيد */
+  border: 2px solid transparent; /* حدود شفافة (تظهر في الهوفر) */
+  transition: .12s; /* انتقال سريع */
+  min-height: 38px /* أقل ارتفاع */
+}
+
+.bed:hover { /* ماوس على السرير */
+  border-color: var(--sky) /* حدود سماوي */
+}
+
+.bed-in:checked+.bed { /* السرير المختار */
+  background: var(--navy); /* خلفية كحلي */
+  color: #fff; /* رقم أبيض */
+  transform: scale(1.06) /* يكبر شوية */
+}
+
+.bed-in:disabled+.bed { /* السرير المحجوز (معطل) */
+  background: #E6EBF0; /* رمادي فاتح */
+  color: var(--faint); /* نص باهت */
+  cursor: not-allowed; /* مؤشر ممنوع */
+  text-decoration: line-through; /* خط على الرقم */
+  border-color: transparent /* مفيش حدود في الهوفر */
+}
+
+.bed-in:focus-visible+.bed { /* فوكس كيبورد على السرير */
+  outline: 3px solid var(--sky); /* إطار سماوي */
+  outline-offset: 2px /* مسافة عن العنصر */
+}
+
+.legend { /* دليل الألوان */
+  list-style: none; /* من غير نقط */
+  display: flex; /* جنب بعض */
+  gap: 18px; /* مسافة بين العناصر */
+  padding: 0; /* بدون padding */
+  margin: 20px 0 0; /* مسافة من فوق */
+  color: var(--muted); /* لون هادي */
+  font-size: .85rem; /* حجم صغير */
+  flex-wrap: wrap /* ينزل سطر لو مفيش مكان */
+}
+
+.legend li { /* عنصر في الدليل */
+  display: flex; /* المربع والنص جنب بعض */
+  align-items: center; /* توسيط رأسي */
+  gap: 8px /* مسافة بينهم */
+}
+
+.sw { /* مربع اللون الصغير (swatch) */
+  width: 14px; /* العرض */
+  height: 14px; /* الارتفاع */
+  border-radius: 4px; /* حواف مدورة */
+  display: inline-block /* عنصر له أبعاد */
+}
+
+.sw.avail { /* لون "متاح" */
+  background: var(--tint2) /* أزرق فاتح */
+}
+
+.sw.taken { /* لون "محجوز" */
+  background: #E6EBF0 /* رمادي فاتح */
+}
+
+.sw.sel { /* لون "مختار" */
+  background: var(--navy) /* كحلي */
+}
+
+.side { /* العمود الجانبي */
+  border-inline-start: 1px solid var(--line); /* خط فاصل */
+  padding-inline-start: 32px; /* مسافة بعد الخط */
+  display: flex; /* فليكس */
+  flex-direction: column; /* عمودي */
+  gap: 6px /* مسافة بين العناصر */
+}
+
+.summary { /* ملخص الحجز */
+  color: var(--muted); /* لون هادي */
+  margin: 8px 0 14px /* مسافات فوق وتحت */
+}
+
+/* details */
+.form-grid { /* شبكة نموذج البيانات */
+  display: grid; /* جريد */
+  grid-template-columns: repeat(3, 1fr); /* 3 أعمدة متساوية */
+  column-gap: 20px /* مسافة بين الأعمدة */
+}
+
+.align-end { /* عنصر ينزل لآخر الخلية (زي الزرار جنب الحقول) */
+  align-self: end; /* يتحاذى مع الحافة السفلية */
+  margin-bottom: 16px /* نفس مسافة الحقول عشان يتساووا */
+}
+
+/* support */
+.section-title { /* عنوان قسم */
+  margin: 36px 0 16px; /* مسافات فوق وتحت */
+  font-size: 1.4rem /* حجم أكبر من h2 */
+}
+
+.ideas { /* شبكة كروت الأفكار/الدعم */
+  display: grid; /* جريد */
+  grid-template-columns: repeat(3, 1fr); /* 3 أعمدة */
+  gap: 18px /* مسافة بينهم */
+}
+
+.idea p { /* نص كارت الفكرة */
+  color: var(--muted); /* لون هادي */
+  font-size: .92rem; /* حجم صغير */
+  margin: 0 /* بدون هوامش */
+}
+
+.idea-main { /* الكارت الرئيسي المميز */
+  grid-row: span 2; /* ياخد صفين في الارتفاع */
+  background: var(--sky); /* خلفية سماوي */
+  border-color: var(--sky); /* حدود بنفس اللون */
+  display: flex; /* فليكس */
+  flex-direction: column; /* عمودي */
+  justify-content: space-between; /* النص فوق والصورة تحت */
+  gap: 16px /* مسافة بينهم */
+}
+
+.idea-main h3, /* العنوان في الكارت المميز */
+.idea-main p { /* والنص */
+  color: var(--ink) /* كحلي غامق (أوضح على الخلفية السماوي) */
+}
+
+.idea-main img { /* صورة الكارت المميز */
+  width: 100%; /* عرض كامل */
+  height: auto; /* الارتفاع تلقائي بنفس النسبة */
+  max-height: 150px; /* أقصى ارتفاع */
+  object-fit: contain /* الصورة تظهر كاملة من غير قص */
+}
+
+/* responsive */
+@media (max-width:860px) { /* للتابلت والشاشات الأصغر من 860px */
+
+  .auth, /* صفحة الدخول */
+  .booking { /* صفحة الحجز */
+    grid-template-columns: 1fr /* عمود واحد */
+  }
+
+  .side { /* العمود الجانبي */
+    border-inline-start: 0; /* شيل الخط الجانبي */
+    padding-inline-start: 0; /* شيل المسافة الجانبية */
+    border-top: 1px solid var(--line); /* حط خط فوقه بدل الجنب */
+    padding-top: 20px /* مسافة من فوق */
+  }
+
+  .grid-3, /* شبكة الـ 3 */
+  .ideas { /* وشبكة الأفكار */
+    grid-template-columns: repeat(2, 1fr) /* تبقى عمودين */
+  }
+
+  .form-grid { /* شبكة النموذج */
+    grid-template-columns: repeat(2, 1fr) /* تبقى عمودين */
+  }
+
+  .idea-main { /* الكارت المميز */
+    grid-row: auto; /* ارجع لصف واحد */
+    grid-column: span 2 /* خليه ياخد عمودين بالعرض */
+  }
+}
+
+@media (max-width:560px) { /* للموبايل (أصغر من 560px) */
+
+  .grid-3, /* كل الشبكات */
+  .grid-2,
+  .ideas,
+  .form-grid {
+    grid-template-columns: 1fr /* تبقى عمود واحد */
+  }
+
+  .idea-main { /* الكارت المميز */
+    grid-column: auto /* يرجع عمود واحد */
+  }
+
+  .bed-grid { /* شبكة الأسرّة */
+    grid-template-columns: repeat(5, 1fr) /* 5 أسرّة في الصف بدل 10 */
+  }
+
+  .card { /* الكروت */
+    padding: 18px /* مسافة داخلية أقل */
+  }
+
+  .steps li { /* الخطوات */
+    font-size: 0 /* اخفي نص الخطوة (يفضل الرقم بس) */
+  }
+
+  .steps li span { /* رقم الخطوة */
+    font-size: .78rem /* رجّع حجم الرقم */
+  }
+
+  .steps li.current { /* الخطوة الحالية */
+    font-size: .85rem /* خلي نصها ظاهر */
+  }
+}
+
+@media (prefers-reduced-motion:reduce) { /* لو المستخدم مفعّل "تقليل الحركة" في جهازه */
+  * { /* كل العناصر */
+    transition: none !important /* الغي كل الانتقالات (إجباري) */
+  }
+}
+
+.form-error { /* رسالة خطأ الدخول/التسجيل */
+  background: #FDECEC; /* خلفية حمرا فاتحة */
+  color: #B3261E; /* نص أحمر */
+  border: 1px solid #F5C2C0; /* حدود حمرا خفيفة */
+  border-radius: 10px; /* حواف مدورة */
+  padding: 10px 14px; /* مسافة داخلية */
+  margin: 0 0 14px; /* مسافة تحت */
+  font-size: .92rem /* حجم النص */
+}
+.form-error[hidden] { display: none } /* تأكد إنها مخفية لما hidden */
+
+.auth-intro { /* مقدمة صغيرة فوق فورم الدخول */
+  text-align: center; /* توسيط */
+  max-width: 560px; /* مش أعرض من كده */
+  margin: 8px auto 20px /* مسافة فوق وتحت */
+}
+.auth-intro h2 { font-size: 1.3rem; margin-bottom: 6px } /* عنوان المقدمة */
+.auth-intro p { color: var(--muted); font-size: .95rem; margin: 0 } /* نص المقدمة */
+
+.form-success { /* رسالة نجاح إنشاء الحساب */
+  background: #E7F6EC; /* خلفية خضرا فاتحة */
+  color: #1B6B3A; /* نص أخضر */
+  border: 1px solid #BFE3CD; /* حدود خضرا خفيفة */
+  border-radius: 10px; /* حواف مدورة */
+  padding: 10px 14px; /* مسافة داخلية */
+  margin: 0 0 14px; /* مسافة تحت */
+  font-size: .92rem /* حجم النص */
+}
+
+.idea-team { /* المربع الأزرق الكبير للأسماء (نفس حجم مربع الصيدلية) */
+  grid-column: 3; /* العمود التالت */
+  grid-row: 1 / span 2 /* ياخد صفين زي مربع الصيدلية */
+}
+.team-list { /* قائمة الأسماء */
+  list-style: none; /* من غير نقط */
+  margin: 12px 0 0; /* مسافة فوق */
+  padding: 0; /* بدون padding */
+  display: grid; /* جريد */
+  grid-template-columns: repeat(2, 1fr); /* عمودين */
+  gap: 10px 14px /* مسافات بين الأسماء */
+}
+.team-list li { color: var(--ink); font-weight: 600; font-size: .95rem } /* شكل الاسم */
+.team-note { /* جملة الإشراف */
+  border-top: 1px solid rgba(11, 42, 71, .25); /* خط فاصل */
+  padding-top: 12px; /* مسافة بعد الخط */
+  margin: 0; /* بدون هوامش */
+  font-weight: 600; /* شبه عريض */
+  font-size: .9rem /* حجم صغير */
+}
+
+@media (max-width:860px) { /* تابلت */
+  .idea-team { grid-column: span 2; grid-row: auto } /* ياخد عرض العمودين */
+}
+@media (max-width:560px) { /* موبايل */
+  .idea-team { grid-column: auto } /* عمود واحد */
+}
+
+/* ===== صفحتا الدخول وإنشاء الحساب: تصميم نصفين ===== */
+.auth-split { /* الكارت الكبير اللي فيه النصفين */
+  display: grid; /* جريد */
+  grid-template-columns: 1fr 1fr; /* نصفين متساويين */
+  max-width: 1000px; /* أقصى عرض */
+  margin: 8px auto 0; /* توسيط */
+  min-height: 580px; /* أقل ارتفاع */
+  background: #fff; /* خلفية بيضا */
+  border: 1px solid var(--line); /* حدود خفيفة */
+  border-radius: 22px; /* حواف مدورة */
+  overflow: hidden; /* نقص اللي يطلع بره الحواف */
+  box-shadow: 0 18px 48px rgba(18, 54, 90, .12) /* ظل */
+}
+.auth-panel { /* اللوحة الزرقا */
+  position: relative; /* عشان الدواير الزخرفية */
+  overflow: hidden; /* نقص الدواير */
+  display: flex; /* فليكس */
+  align-items: center; /* توسيط رأسي */
+  padding: 48px 42px; /* مسافة داخلية */
+  color: #fff; /* نص أبيض */
+  background: linear-gradient(150deg, #3A9BE3 0%, #2F8FD8 40%, #12365A 100%) /* تدرج أزرق */
+}
+.auth-panel::before, .auth-panel::after { /* دواير زخرفية */
+  content: ""; /* عنصر وهمي */
+  position: absolute; /* مكان مطلق */
+  border-radius: 50%; /* دايرة */
+  background: rgba(255, 255, 255, .09) /* أبيض شفاف */
+}
+.auth-panel::before { width: 320px; height: 320px; top: -110px; right: -110px } /* دايرة كبيرة فوق */
+.auth-panel::after { width: 220px; height: 220px; bottom: -80px; left: -70px } /* دايرة صغيرة تحت */
+.auth-panel-inner { position: relative; z-index: 1 } /* المحتوى فوق الدواير */
+.auth-badge { /* شارة Echo Hospital */
+  display: inline-block; /* inline */
+  background: rgba(255, 255, 255, .18); /* خلفية شفافة */
+  border: 1px solid rgba(255, 255, 255, .3); /* حدود */
+  border-radius: 999px; /* كبسولة */
+  padding: 4px 14px; /* مسافة */
+  font-size: .8rem; /* صغير */
+  font-weight: 600; /* عريض */
+  letter-spacing: .04em; /* مسافة حروف */
+  margin-bottom: 18px /* مسافة تحت */
+}
+.auth-panel h2 { /* عنوان اللوحة */
+  color: #fff; /* أبيض */
+  font-family: "Space Grotesk", Inter, sans-serif; /* خط العناوين */
+  font-size: 2.2rem; /* كبير */
+  line-height: 1.15; /* مسافة السطور */
+  margin: 0 0 14px /* مسافة تحت */
+}
+.rotator { /* الكلمة المتغيرة */
+  display: inline-block; /* عشان الحركة */
+  color: #BFE3FF; /* أزرق فاتح */
+  transition: opacity .35s, transform .35s /* انتقال ناعم */
+}
+.rotator.out { opacity: 0; transform: translateY(10px) } /* وقت الاختفاء */
+.auth-panel p { color: rgba(255, 255, 255, .88); font-size: 1rem; margin: 0 0 22px } /* شرح اللوحة */
+.auth-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px } /* قايمة المميزات */
+.auth-points li { /* ميزة */
+  position: relative; /* للعلامة */
+  padding-inline-start: 34px; /* مكان العلامة */
+  font-weight: 500 /* شبه عريض */
+}
+.auth-points li::before { /* علامة صح */
+  content: "✓"; /* العلامة */
+  position: absolute; /* مكان مطلق */
+  inset-inline-start: 0; /* بداية السطر */
+  top: -1px; /* ظبط رأسي */
+  width: 24px; /* عرض */
+  height: 24px; /* ارتفاع */
+  border-radius: 50%; /* دايرة */
+  background: rgba(255, 255, 255, .2); /* خلفية شفافة */
+  display: grid; /* توسيط */
+  place-items: center; /* توسيط */
+  font-size: .8rem /* حجم العلامة */
+}
+.auth-side { display: flex; align-items: center; padding: 44px 46px } /* جزء الفورم */
+.auth-form { width: 100% } /* الفورم بعرض الجزء */
+.auth-greeting { margin: 0 0 2px; font-size: .9rem; font-weight: 600; color: var(--blue) } /* التحية */
+.auth-form h1 { margin: 0 0 4px; font-size: 1.9rem } /* عنوان الفورم */
+.auth-sub { margin: 0 0 20px } /* الجملة الصغيرة */
+.field .cap, .field > label { /* عنوان حقل الباسورد (زي باقي العناوين) */
+  font-size: .78rem; /* صغير */
+  font-weight: 600; /* عريض */
+  color: var(--muted); /* لون هادي */
+  text-transform: uppercase; /* حروف كبيرة */
+  letter-spacing: .04em /* مسافة حروف */
+}
+.pw-wrap { position: relative } /* حاوية الباسورد والعين */
+.pw-wrap input { padding-inline-end: 46px } /* مكان العين */
+.pw-toggle { /* زرار العين */
+  position: absolute; /* مكان مطلق */
+  inset-inline-end: 6px; /* نهاية الحقل */
+  top: 50%; /* نص */
+  transform: translateY(-50%); /* توسيط رأسي */
+  background: none; /* بدون خلفية */
+  border: 0; /* بدون حدود */
+  color: var(--faint); /* لون باهت */
+  padding: 8px; /* مساحة ضغط */
+  border-radius: 8px; /* حواف */
+  cursor: pointer; /* إيد */
+  display: grid /* توسيط الأيقونة */
+}
+.pw-toggle:hover, .pw-toggle.on { color: var(--blue) } /* لون أزرق */
+.pw-toggle:focus-visible { outline: 3px solid var(--sky) } /* فوكس كيبورد */
+.pw-toggle .eye-off { display: none } /* الأيقونة المشطوبة مخفية */
+.pw-toggle.on .eye { display: none } /* لما يظهر الباسورد نخفي العين */
+.pw-toggle.on .eye-off { display: block } /* ونظهر المشطوبة */
+.caps-warning { color: #B26A00; font-size: .82rem; font-weight: 600 } /* تنبيه Caps Lock */
+.remember { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); margin: 0 0 16px; cursor: pointer } /* تفتكر الإيميل */
+.remember input { width: 17px; height: 17px; accent-color: var(--blue) } /* مربع الاختيار */
+.btn:disabled { opacity: .75; cursor: wait } /* الزرار وقت التحميل */
+.continue-banner { /* بانر Signed in as */
+  display: flex; /* فليكس */
+  align-items: center; /* توسيط */
+  justify-content: space-between; /* مسافة بينهم */
+  gap: 10px; /* مسافة */
+  flex-wrap: wrap; /* لف لو ضاق */
+  background: var(--tint); /* خلفية زرقا فاتحة */
+  border: 1px solid var(--tint2); /* حدود */
+  border-radius: 12px; /* حواف */
+  padding: 10px 14px; /* مسافة داخلية */
+  margin: 0 0 16px; /* مسافة تحت */
+  font-size: .92rem /* حجم */
+}
+.continue-actions { display: flex; align-items: center; gap: 12px } /* أزرار البانر */
+.continue-banner .btn { padding: 7px 16px; font-size: .9rem } /* زرار Continue أصغر */
+.link-btn { background: none; border: 0; color: var(--blue); font: 600 .88rem Inter, sans-serif; cursor: pointer; text-decoration: underline; padding: 0 } /* زرار شكله لينك */
+.strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px } /* شريط القوة */
+.strength i { height: 6px; border-radius: 99px; background: var(--line); transition: background .2s } /* كل جزء من الشريط */
+.strength[data-level="1"] i:nth-child(-n+1) { background: #D93025 } /* ضعيف: أحمر */
+.strength[data-level="2"] i:nth-child(-n+2) { background: #F29900 } /* مقبول: برتقالي */
+.strength[data-level="3"] i:nth-child(-n+3) { background: #2F8FD8 } /* جيد: أزرق */
+.strength[data-level="4"] i { background: #1E9E57 } /* قوي: أخضر */
+.strength-text { color: var(--muted); font-size: .82rem } /* نص القوة */
+.shake { animation: echoShake .4s } /* هزّة الخطأ */
+@keyframes echoShake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-8px) } 40% { transform: translateX(7px) } 60% { transform: translateX(-5px) } 80% { transform: translateX(3px) } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none } .rotator { transition: none } } /* لو المستخدم مش عايز حركة */
+@media (max-width:860px) { /* تابلت وموبايل: اللوحة فوق الفورم */
+  .auth-split { grid-template-columns: 1fr; min-height: 0 } /* عمود واحد */
+  .auth-panel { padding: 28px 24px } /* مسافة أقل */
+  .auth-panel h2 { font-size: 1.6rem } /* عنوان أصغر */
+  .auth-panel p { margin: 0 } /* بدون مسافة تحت */
+  .auth-points { display: none } /* نخفي المميزات عشان اللوحة تبقى شريط صغير */
+  .auth-side { padding: 28px 22px } /* مسافة أقل */
+}
+
+/* ===== أزرار الهيدر ===== */
+.nav { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px }
+.nav-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+.nav-link { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--navy) }
+.nav-link:hover { color: var(--blue) }
+.tool-btn { background: var(--white); color: var(--navy); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font: 600 .85rem Inter, sans-serif; cursor: pointer }
+.tool-btn:hover { border-color: var(--sky) }
+.form-wide { grid-column: 1 / -1 }
+.side .field { margin: 0 }
+
+/* ===== التذكرة الجديدة ===== */
+.tk-title { justify-content: center }
+.tk { display: grid; grid-template-columns: 1fr 250px; max-width: 860px; margin: 0 auto 20px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 48px rgba(18, 54, 90, .14) }
+.tk.no-stub { grid-template-columns: 1fr; max-width: 640px }
+.tk-main { display: flex; flex-direction: column; min-width: 0 }
+.tk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 26px; background: linear-gradient(120deg, #12365A, #2F8FD8); color: #fff }
+.tk-brand { display: flex; align-items: center; gap: 12px }
+.tk-brand .logo { background-color: rgba(255, 255, 255, .18) }
+.tk-brand strong { display: block; font: 700 1.2rem "Space Grotesk", Inter, sans-serif }
+.tk-brand small { display: block; opacity: .85; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase }
+.tk-body { padding: 24px 26px; display: grid; gap: 20px }
+.tk-label { display: block; font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em }
+.tk strong { overflow-wrap: anywhere }
+.tk-hero { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+.tk-name { font: 700 1.7rem "Space Grotesk", Inter, sans-serif; color: var(--ink) }
+.tk-bed { text-align: center; background: var(--tint); border-radius: 14px; padding: 8px 20px; flex-shrink: 0 }
+.tk-bed strong { display: block; font: 700 2.2rem/1.2 "Space Grotesk", Inter, sans-serif; color: var(--blue) }
+.tk-dates { display: flex; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px }
+.tk-line { flex: 1; border-top: 2px dashed var(--sky); text-align: center; height: 0 }
+.tk-line span { position: relative; top: -.8em; background: var(--bg); padding: 0 10px; font-size: .8rem; font-weight: 600; color: var(--blue); white-space: nowrap }
+.tk-end { text-align: end }
+.tk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+.tk-foot { margin-top: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 12px 26px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+.tk-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: var(--tint); border-inline-start: 2px dashed var(--sky) }
+.tk-stub::before, .tk-stub::after { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); inset-inline-start: -13px }
+.tk-stub::before { top: -12px }
+.tk-stub::after { bottom: -12px }
+.tk-scan { font-size: .8rem; font-weight: 600; color: var(--navy) }
+.barcode { background: #fff; border-radius: 12px; padding: 14px 14px 10px; width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 8px }
+.barcode svg { width: 100%; aspect-ratio: 1 / 1; height: auto; display: block }
+.barcode-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; font-weight: 600; letter-spacing: .12em; color: #0B2A47; direction: ltr }
+.tk-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
+.tk-actions .btn { width: auto }
+
+/* ===== حالة الحجز وصفحة حجوزاتي ===== */
+.status { padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap }
+.status.active { background: #E7F6EC; color: #1B6B3A }
+.status.ended { background: #EEF1F4; color: #4A5A6A }
+.status.cancelled { background: #FDECEC; color: #B3261E }
+.bk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px }
+.bk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px }
+.bk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px }
+.bk-actions .btn { width: auto; padding: 8px 14px; font-size: .9rem }
+.btn-danger { background: #B3261E }
+.btn-danger:hover { background: #8F1E18 }
+.bk-new { margin-top: 28px }
+
+@media (max-width:720px) {
+  .tk { grid-template-columns: 1fr }
+  .tk-stub { border-inline-start: 0; border-top: 2px dashed var(--sky) }
+  .tk-stub::before, .tk-stub::after { top: -13px; bottom: auto }
+  .tk-stub::before { inset-inline-start: -12px }
+  .tk-stub::after { inset-inline-start: auto; inset-inline-end: -12px }
+}
+@media (max-width:560px) {
+  .tk-head, .tk-body, .tk-foot { padding-inline: 16px }
+  .tk-grid { grid-template-columns: 1fr 1fr }
+  .tk-dates { flex-direction: column; align-items: stretch; text-align: center }
+  .tk-end { text-align: center }
+  .tk-line { flex: none }
+}
+
+/* ===== الدارك مود ===== */
+:root[data-theme="dark"] {
+  --navy: #D6E6F5; --ink: #EEF6FF; --blue: #4AA8EC; --tint: #17324D; --tint2: #24476B;
+  --bg: #0C1722; --line: #29405A; --muted: #9DB7CF; --faint: #7891A9; --white: #132435;
+  color-scheme: dark
+}
+[data-theme="dark"] .site-footer { background: #081019; color: #B9D4EC }
+[data-theme="dark"] .auth-split { background: var(--white) }
+[data-theme="dark"] input:focus, [data-theme="dark"] select:focus { background: var(--bg) }
+[data-theme="dark"] .btn:not(.btn-ghost):not(.btn-danger) { background: #2479BB }
+[data-theme="dark"] .bed-in:checked+.bed { background: #4AA8EC; color: #06121F }
+[data-theme="dark"] .sw.sel { background: #4AA8EC }
+[data-theme="dark"] .bed-in:disabled+.bed, [data-theme="dark"] .sw.taken { background: #1C2B3A }
+[data-theme="dark"] .idea-main { background: #1D4568; border-color: #1D4568 }
+[data-theme="dark"] .form-error, [data-theme="dark"] .status.cancelled { background: #3B1B1D; color: #FFB4AB; border-color: #6B2B2B }
+[data-theme="dark"] .form-success, [data-theme="dark"] .status.active { background: #143323; color: #9BE0B5; border-color: #24573A }
+[data-theme="dark"] .status.ended { background: #243242; color: #B8C7D6 }
+
+/* ===== العربي ===== */
+[dir="rtl"] body { font-family: "Segoe UI", Tahoma, Inter, system-ui, sans-serif }
+[dir="rtl"] .field span, [dir="rtl"] .field .cap, [dir="rtl"] .tk-label, [dir="rtl"] .tk-brand small, [dir="rtl"] .auth-badge { letter-spacing: 0 }
+[dir="rtl"] input[type=email], [dir="rtl"] input[type=tel] { direction: ltr; text-align: right }
+
+/* ===== الطباعة: التذكرة بس ===== */
+@media print {
+  .site-header, .site-footer, .steps, .tk-actions, .tk-title { display: none !important }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  :root[data-theme] { --navy: #12365A; --ink: #0B2A47; --blue: #2F8FD8; --tint: #E3F2FD; --bg: #fff; --line: #DDE5EC; --muted: #4A6D8C; --white: #fff }
+  .tk { box-shadow: none }
+}
+
+/* ===== لوجو النبض ===== */
+.logo { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #12365A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M8 30H18L23 17L31 42L37 24L40 30H48' fill='none' stroke='%235BB5F0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat }
+.logo::before, .logo::after { content: none } /* شيلنا علامة + القديمة */
+[data-theme="dark"] .site-header .logo { box-shadow: 0 0 0 1px #29405A }

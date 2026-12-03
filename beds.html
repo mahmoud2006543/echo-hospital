@@ -1,0 +1,99 @@
+<!DOCTYPE html> <!-- بيعرّف المتصفح إن الملف ده HTML5 -->
+<html lang="en"> <!-- بداية الصفحة، واللغة إنجليزي -->
+<head> <!-- بداية الجزء اللي فيه إعدادات الصفحة (مش بيظهر للمستخدم) -->
+<meta charset="UTF-8"> <!-- ترميز الحروف UTF-8 عشان الرموز والحروف تظهر صح -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- يخلي الصفحة تظبط على عرض شاشة الموبايل -->
+<title>Select a bed · Echo Hospital</title> <!-- العنوان اللي بيظهر في تبويب المتصفح -->
+<link rel="stylesheet" href="style.css"> <!-- بيربط ملف التنسيق style.css بالصفحة -->
+<script src="auth.js"></script> <!-- نظام الحسابات -->
+<script>EchoAuth.requireLogin();</script> <!-- لو مش مسجّل دخول يرجع لصفحة الدخول -->
+<script src="app.js"></script> <!-- الدارك مود واللغة والحجوزات -->
+</head> <!-- نهاية جزء الإعدادات -->
+<body> <!-- بداية المحتوى اللي بيظهر في الصفحة -->
+<header class="site-header"> <!-- الهيدر (الشريط العلوي) -->
+  <div class="container nav"> <!-- حاوية بتوسّط المحتوى وبترتبه جنب بعض -->
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Echo</a> <!-- لوجو (علامة +) واسم Echo، وبيرجّعك للصفحة الرئيسية -->
+  </div> <!-- نهاية حاوية الهيدر -->
+</header> <!-- نهاية الهيدر -->
+<main class="container"> <!-- المحتوى الرئيسي للصفحة جوه حاوية متوسّطة -->
+<ol class="steps" aria-label="Booking progress"> <!-- شريط خطوات الحجز (قائمة مرقمة) -->
+  <li class="done"><span>1</span>Department</li> <!-- 1) Department: خطوة خلصت -->
+  <li class="current"><span>2</span>Bed &amp; duration</li> <!-- 2) Bed & duration: الخطوة الحالية -->
+  <li class=""><span>3</span>Patient details</li> <!-- 3) Patient details: خطوة لسه ماجتش -->
+  <li class=""><span>4</span>Ticket</li> <!-- 4) Ticket: خطوة لسه ماجتش -->
+</ol> <!-- نهاية شريط الخطوات -->
+<form class="card booking" action="details.html" method="get" novalidate> <!-- فورم الحجز؛ بعد Continue بيودّيك لصفحة البيانات ومعاك السرير والمدة -->
+  <input type="hidden" name="dept" id="deptInput" value="Cardiology"> <!-- حقل مخفي بيشيل اسم القسم عشان يوصل للتذكرة (الجافاسكريبت بيظبط قيمته) -->
+  <div class="beds-col"> <!-- عمود الأسرّة -->
+    <h1 id="bedsTitle" data-no-i18n></h1> <!-- عنوان الصفحة؛ الجافاسكريبت بيحط فيه اسم القسم اللي اخترته -->
+    <div class="bed-grid" role="radiogroup" aria-label="Beds"> <!-- شبكة الأسرّة (مجموعة اختيار واحد) -->
+      <!-- الأسرّة بتترسم بالجافاسكريبت حسب عدد أسرّة القسم -->
+    </div> <!-- نهاية شبكة الأسرّة -->
+    <ul class="legend"> <!-- دليل الألوان -->
+      <li><i class="sw avail"></i>Available</li> <!-- لون السرير المتاح -->
+      <li><i class="sw taken"></i>Booked</li> <!-- لون السرير المحجوز -->
+      <li><i class="sw sel"></i>Selected</li> <!-- لون السرير المختار -->
+    </ul> <!-- نهاية الدليل -->
+  </div> <!-- نهاية عمود الأسرّة -->
+  <aside class="side"> <!-- العمود الجانبي (المدة والملخص) -->
+    <h2>Duration</h2> <!-- عنوان المدة -->
+    <label class="field"> <!-- المستخدم بيكتب عدد الأيام بنفسه -->
+      <span>Number of days</span>
+      <input type="number" name="days" id="daysInput" min="1" max="90" step="1" value="1" inputmode="numeric" required>
+    </label>
+    <small class="muted">From 1 to 90 days</small>
+    <p class="summary" id="summary" data-no-i18n></p> <!-- ملخص الاختيار -->
+    <p class="form-error" id="formError" role="alert" hidden></p>
+    <button class="btn" type="submit">Continue</button> <!-- زرار المتابعة لصفحة البيانات -->
+  </aside> <!-- نهاية العمود الجانبي -->
+</form> <!-- نهاية فورم الحجز -->
+</main> <!-- نهاية المحتوى الرئيسي -->
+<footer class="site-footer"> <!-- الفوتر (الشريط السفلي) -->
+  <div class="container"> <!-- حاوية بتوسّط محتوى الفوتر -->
+    <p><strong>Echo</strong> · Tech <a href="support.html">Support</a>: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · 01068864274</p> <!-- بيانات الدعم الفني؛ كلمة Support لينك لصفحة الدعم، والإيميل بيفتح برنامج البريد -->
+    <p>Inquiries: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · Hotline: <strong>19000</strong></p> <!-- بيانات الاستفسارات والخط الساخن -->
+  </div> <!-- نهاية حاوية الفوتر -->
+</footer> <!-- نهاية الفوتر -->
+<script> // رسم أسرّة القسم + الملخص + التحقق
+  (function () {
+  const params = new URLSearchParams(location.search);
+  const asked = params.get('dept');
+  const dept = Object.prototype.hasOwnProperty.call(Echo.DEPTS, asked) ? asked : 'Cardiology';
+  const form = document.querySelector('form.booking');
+  const grid = form.querySelector('.bed-grid');
+  const days = document.getElementById('daysInput');
+  const box = document.getElementById('formError');
+  document.getElementById('deptInput').value = dept;
+  for (let n = 1; n <= Echo.DEPTS[dept]; n++) { // عدد الأسرّة الصح لكل قسم
+    const input = document.createElement('input');
+    input.className = 'bed-in'; input.type = 'radio'; input.name = 'bed'; input.id = 'bed' + n; input.value = n;
+    const label = document.createElement('label');
+    label.className = 'bed'; label.htmlFor = input.id; label.textContent = n;
+    grid.append(input, label);
+  }
+  function refreshTaken() { // نعطّل الأسرّة المحجوزة (والملغية بترجع متاحة)
+    const taken = Echo.takenBeds(dept);
+    grid.querySelectorAll('.bed-in').forEach(function (i) { i.disabled = taken.indexOf(i.value) !== -1; if (i.disabled) { i.checked = false; } });
+    if (taken.length >= Echo.DEPTS[dept]) { box.textContent = 'All beds in this department are booked.'; box.hidden = false; }
+  }
+  function render() { // العنوان والملخص باللغة الحالية
+    document.getElementById('bedsTitle').textContent = Echo.T(dept) + ' · ' + (document.documentElement.lang === 'ar' ? 'اختار سرير' : 'select a bed');
+    const bed = form.querySelector('.bed-in:checked');
+    document.getElementById('summary').textContent = Echo.T('Bed') + ' ' + (bed ? bed.value : '-') + ' · ' + (Echo.validDays(days.value) ? Echo.daysText(days.value) : '-');
+  }
+  form.addEventListener('input', function () { box.hidden = true; render(); });
+  form.addEventListener('change', render);
+  form.addEventListener('submit', function (e) {
+    refreshTaken();
+    let err = '';
+    if (!form.querySelector('.bed-in:checked')) { err = 'Please select a bed.'; }
+    else if (!Echo.validDays(days.value)) { err = 'Enter a whole number of days from 1 to 90.'; }
+    if (err) { e.preventDefault(); box.textContent = err; box.hidden = false; }
+  });
+  document.addEventListener('echo:lang', render);
+  window.addEventListener('pageshow', function () { refreshTaken(); render(); }); // حتى لو رجع بزرار Back
+  refreshTaken(); render();
+  })();
+</script>
+</body> <!-- نهاية محتوى الصفحة -->
+</html> <!-- نهاية ملف الـ HTML -->
