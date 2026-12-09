@@ -1,0 +1,99 @@
+<!DOCTYPE html> <!-- بيعرّف المتصفح إن الملف ده HTML5 -->
+<html lang="en"> <!-- بداية الصفحة، واللغة إنجليزي -->
+<head> <!-- بداية الجزء اللي فيه إعدادات الصفحة (مش بيظهر للمستخدم) -->
+<meta charset="UTF-8"> <!-- ترميز الحروف UTF-8 عشان الرموز والحروف تظهر صح -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- يخلي الصفحة تظبط على عرض شاشة الموبايل -->
+<title>Sign in · Echo Hospital</title> <!-- العنوان اللي بيظهر في تبويب المتصفح -->
+<link rel="stylesheet" href="style.css"> <!-- بيربط ملف التنسيق style.css بالصفحة -->
+<script src="auth.js"></script> <!-- نظام الحسابات -->
+<script src="app.js"></script> <!-- الدارك مود واللغة والحجوزات -->
+</head> <!-- نهاية جزء الإعدادات -->
+<body> <!-- بداية المحتوى اللي بيظهر في الصفحة -->
+<header class="site-header"> <!-- الهيدر (الشريط العلوي) -->
+  <div class="container nav"> <!-- حاوية بتوسّط المحتوى وبترتبه جنب بعض -->
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Echo</a> <!-- لوجو (علامة +) واسم Echo، وبيرجّعك للصفحة الرئيسية -->
+  </div> <!-- نهاية حاوية الهيدر -->
+</header> <!-- نهاية الهيدر -->
+<main class="container"> <!-- المحتوى الرئيسي للصفحة جوه حاوية متوسّطة -->
+<section class="auth-split"> <!-- الصفحة نصفين: لوحة زرقا + الفورم -->
+  <aside class="auth-panel"> <!-- اللوحة الزرقا (الشمال) -->
+    <div class="auth-panel-inner"> <!-- محتوى اللوحة -->
+      <span class="auth-badge">Echo Hospital</span> <!-- شارة صغيرة -->
+      <h2>Book a hospital bed <span class="rotator" id="rotator" data-words='["in minutes","with no queues","with no calls"]'>in minutes</span></h2> <!-- عنوان فيه كلمة بتتغير -->
+      <p>Echo lets you book a hospital bed online. Choose a department, pick a bed and get your admission ticket.</p> <!-- شرح الموقع -->
+      <ul class="auth-points"> <!-- مميزات الموقع -->
+        <li>Pick a department and a bed in a few clicks</li>
+        <li>Get an admission ticket with a QR code</li>
+        <li>No queues and no phone calls</li>
+      </ul> <!-- نهاية المميزات -->
+    </div>
+  </aside> <!-- نهاية اللوحة -->
+  <div class="auth-side"> <!-- جزء الفورم (اليمين) -->
+    <form class="auth-form" id="loginForm"> <!-- فورم الدخول -->
+      <p class="auth-greeting" id="greeting"></p> <!-- تحية حسب الوقت -->
+      <h1>Welcome back</h1> <!-- عنوان الفورم -->
+      <p class="muted auth-sub">Sign in to book a bed and get your admission ticket.</p> <!-- جملة صغيرة -->
+      <div class="continue-banner" id="continueBanner" hidden> <!-- لو كان داخل قبل كده -->
+        <span>Signed in as <strong id="continueName" data-no-i18n></strong></span>
+        <span class="continue-actions"><a class="btn btn-ghost" href="departments.html">Continue</a> <button type="button" class="link-btn" id="switchBtn">Not you?</button></span>
+      </div> <!-- نهاية البانر -->
+      <p class="form-success" id="formNotice" hidden>Account created successfully. Please sign in.</p> <!-- رسالة نجاح بعد إنشاء الحساب -->
+      <label class="field"> <!-- حقل الإيميل -->
+        <span>Email</span>
+        <input type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+      </label>
+      <div class="field"> <!-- حقل الباسورد -->
+        <label class="cap" for="password">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button class="pw-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 19C5.6 19 2 12 2 12a18.4 18.4 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg></button> <!-- زرار العين: إظهار/إخفاء الباسورد -->
+        </div>
+        <small class="caps-warning" id="capsWarn" hidden>Caps Lock is on</small> <!-- تنبيه Caps Lock -->
+      </div>
+      <label class="remember"><input type="checkbox" id="remember"> Remember my email</label> <!-- تفتكر الإيميل -->
+      <p class="form-error" id="formError" role="alert" hidden></p> <!-- رسالة الخطأ -->
+      <button class="btn" type="submit">Sign in</button> <!-- زرار الدخول -->
+      <p class="muted center">New here? <a href="register.html">Create an account</a></p> <!-- لينك إنشاء حساب -->
+    </form> <!-- نهاية الفورم -->
+  </div> <!-- نهاية جزء الفورم -->
+</section> <!-- نهاية الصفحة النصفين -->
+</main> <!-- نهاية المحتوى الرئيسي -->
+<footer class="site-footer"> <!-- الفوتر (الشريط السفلي) -->
+  <div class="container"> <!-- حاوية بتوسّط محتوى الفوتر -->
+    <p><strong>Echo</strong> · Tech Support: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · 01068864274</p> <!-- بيانات الدعم الفني (كلمة Support نص عادي، والإيميل بيفتح برنامج البريد) -->
+  </div> <!-- نهاية حاوية الفوتر -->
+</footer> <!-- نهاية الفوتر -->
+<script src="authui.js"></script> <!-- اللمسات التفاعلية -->
+<script> // منطق صفحة الدخول
+  (function () {
+  const form = document.getElementById('loginForm'); // الفورم
+  const box = document.getElementById('formError'); // رسالة الخطأ
+  const btn = form.querySelector('button[type=submit]'); // زرار الدخول
+  const REM = 'echoRememberedEmail'; // مكان حفظ الإيميل
+  if (new URLSearchParams(location.search).get('registered')) { document.getElementById('formNotice').hidden = false; } // جاي من إنشاء حساب: نعرض رسالة النجاح
+  try { const saved = localStorage.getItem(REM); if (saved) { form.email.value = saved; document.getElementById('remember').checked = true; } } catch (e) {} // نرجّع الإيميل المحفوظ
+  const me = EchoAuth.currentUser(); // لو كان داخل قبل كده
+  if (me) { document.getElementById('continueName').textContent = me.name || me.email; document.getElementById('continueBanner').hidden = false; } // نعرض "Signed in as"
+  document.getElementById('switchBtn').addEventListener('click', function () { EchoAuth.logout(); document.getElementById('continueBanner').hidden = true; }); // Not you؟ نسجّل خروج
+  form.addEventListener('input', function () { box.hidden = true; }); // نخفي الخطأ أول ما يكتب
+  form.addEventListener('submit', function (e) { // لما يضغط Sign in
+  e.preventDefault(); // نمنع الإرسال العادي
+  if (btn.disabled) { return; }
+  if (!Echo.validEmail(form.email.value)) { box.textContent = Echo.EMAIL_ERR; box.hidden = false; EchoUI.shake(form); return; } // نتحقق من شكل الإيميل
+  EchoUI.busy(btn, true, 'Signing in…'); // شكل "جاري الدخول"
+  setTimeout(function () { // تأخير بسيط عشان الإحساس بالتحميل
+  const r = EchoAuth.login(form.email.value, form.password.value); // نتحقق من الحساب
+  if (r.ok) {
+  try { if (document.getElementById('remember').checked) { localStorage.setItem(REM, form.email.value.trim()); } else { localStorage.removeItem(REM); } } catch (e) {} // نحفظ أو نمسح الإيميل
+  location.href = 'departments.html'; // ندخله
+  } else {
+  EchoUI.busy(btn, false); // نرجّع الزرار
+  box.textContent = r.error; box.hidden = false; // نعرض الخطأ
+  EchoUI.shake(form); // هزّة
+  }
+  }, 450);
+  });
+  })();
+</script>
+</body> <!-- نهاية محتوى الصفحة -->
+</html> <!-- نهاية ملف الـ HTML -->
