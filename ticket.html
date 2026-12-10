@@ -1,0 +1,140 @@
+<!DOCTYPE html> <!-- بيعرّف المتصفح إن الملف ده HTML5 -->
+<html lang="en"> <!-- بداية الصفحة، واللغة إنجليزي -->
+<head> <!-- بداية الجزء اللي فيه إعدادات الصفحة (مش بيظهر للمستخدم) -->
+<meta charset="UTF-8"> <!-- ترميز الحروف UTF-8 عشان الرموز والحروف تظهر صح -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- يخلي الصفحة تظبط على عرض شاشة الموبايل -->
+<title>Admission ticket · Echo Hospital</title> <!-- العنوان اللي بيظهر في تبويب المتصفح -->
+<link rel="stylesheet" href="style.css"> <!-- بيربط ملف التنسيق style.css بالصفحة -->
+<script src="auth.js"></script> <!-- نظام الحسابات -->
+<script>EchoAuth.requireLogin();</script> <!-- لو مش مسجّل دخول يرجع لصفحة الدخول -->
+<script src="app.js"></script> <!-- الدارك مود واللغة والحجوزات -->
+</head> <!-- نهاية جزء الإعدادات -->
+<body> <!-- بداية المحتوى اللي بيظهر في الصفحة -->
+<header class="site-header"> <!-- الهيدر (الشريط العلوي) -->
+  <div class="container nav"> <!-- حاوية بتوسّط المحتوى وبترتبه جنب بعض -->
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Echo</a> <!-- لوجو (علامة +) واسم Echo، وبيرجّعك للصفحة الرئيسية -->
+  </div> <!-- نهاية حاوية الهيدر -->
+</header> <!-- نهاية الهيدر -->
+<main class="container"> <!-- المحتوى الرئيسي للصفحة جوه حاوية متوسّطة -->
+<ol class="steps" aria-label="Booking progress"> <!-- شريط خطوات الحجز (قائمة مرقمة) -->
+  <li class="done"><span>1</span>Department</li> <!-- 1) Department: خطوة خلصت -->
+  <li class="done"><span>2</span>Bed &amp; duration</li> <!-- 2) Bed & duration: خطوة خلصت -->
+  <li class="done"><span>3</span>Patient details</li> <!-- 3) Patient details: خطوة خلصت -->
+  <li class="current"><span>4</span>Ticket</li> <!-- 4) Ticket: الخطوة الحالية -->
+</ol> <!-- نهاية شريط الخطوات -->
+<div id="ticketArea"> <!-- منطقة التذكرة؛ بتتخبّى لو مفيش حجز -->
+  <h1 class="tk-title" id="tkTitle">Your booking is confirmed</h1>
+  <article class="tk" id="tk"> <!-- التذكرة -->
+    <div class="tk-main">
+      <header class="tk-head">
+        <div class="tk-brand"><span class="logo" aria-hidden="true"></span><div><strong>Echo Hospital</strong><small>Admission ticket</small></div></div>
+        <span class="status" id="tStatus"></span>
+      </header>
+      <div class="tk-body">
+        <div class="tk-hero">
+          <div><span class="tk-label">Patient</span><strong class="tk-name" id="tName" data-no-i18n></strong></div>
+          <div class="tk-bed"><span class="tk-label">Bed number</span><strong id="tBed" data-no-i18n></strong></div>
+        </div>
+        <div class="tk-dates">
+          <div><span class="tk-label">Start date</span><strong id="tStart" data-no-i18n></strong></div>
+          <div class="tk-line"><span id="tDays" data-no-i18n></span></div>
+          <div class="tk-end"><span class="tk-label">End date</span><strong id="tEnd" data-no-i18n></strong></div>
+        </div>
+        <div class="tk-grid">
+          <div><span class="tk-label">Department</span><strong id="tDept" data-no-i18n></strong></div>
+          <div><span class="tk-label">Disease</span><strong id="tDisease" data-no-i18n></strong></div>
+          <div><span class="tk-label">Booking code</span><strong id="tCode" data-no-i18n></strong></div>
+        </div>
+      </div>
+      <footer class="tk-foot"><span>Show this ticket at reception</span><span dir="ltr">my856181@gmail.com · 01068864274</span></footer>
+    </div>
+    <div class="tk-stub" id="tkStub"> <!-- جزء الـ QR -->
+      <div class="barcode" id="qrBox">
+        <svg id="qrSvg" role="img" aria-label="QR code with booking details"></svg>
+        <div class="barcode-code" id="barcodeCode" data-no-i18n>—</div>
+      </div>
+      <span class="tk-scan">Scan at reception</span>
+    </div>
+  </article>
+  <div class="tk-actions">
+    <button type="button" class="btn" id="printBtn">Print ticket</button>
+    <a class="btn btn-ghost" href="departments.html">Book another bed</a>
+  </div>
+</div> <!-- نهاية منطقة التذكرة -->
+<div class="card center" id="emptyState" hidden> <!-- رسالة بتظهر لو مفيش حجز لسه (hidden = مخفي) -->
+  <h2>No booking yet</h2> <!-- عنوان الرسالة -->
+  <p class="muted">Choose a department and book a bed to get your ticket.</p> <!-- شرح إنك لازم تحجز الأول -->
+  <a class="btn btn-ghost" href="departments.html">Start booking</a> <!-- لينك لبدء الحجز -->
+</div> <!-- نهاية الرسالة -->
+</main> <!-- نهاية المحتوى الرئيسي -->
+<footer class="site-footer"> <!-- الفوتر (الشريط السفلي) -->
+  <div class="container"> <!-- حاوية بتوسّط محتوى الفوتر -->
+    <p><strong>Echo</strong> · Tech Support: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · 01068864274</p> <!-- بيانات الدعم الفني (كلمة Support نص عادي، والإيميل بيفتح برنامج البريد) -->
+  </div> <!-- نهاية حاوية الفوتر -->
+</footer> <!-- نهاية الفوتر -->
+<script src="qr.js"></script> <!-- مكتبة توليد الـ QR (شغالة من غير إنترنت) -->
+<script> // بيملا التذكرة من الحجز المحفوظ
+  (function () {
+  const params = new URLSearchParams(location.search);
+  const list = Echo.mine(); // حجوزات المستخدم الحالي بس
+  const data = params.get('id') ? list.find(function (b) { return b.id === params.get('id'); }) : list.find(function (b) { return Echo.status(b) === 'active'; });
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  if (!data) {
+    document.getElementById('ticketArea').hidden = true;
+    document.getElementById('emptyState').hidden = false;
+    return;
+  }
+  const days = Number(data.days), code = data.id, state = Echo.status(data);
+  const startD = Echo.toDate(data.start), endD = Echo.endDate(data);
+  const set = function (id, v) { document.getElementById(id).textContent = v || '—'; };
+  function render() { // النصوص باللغة الحالية
+    set('tName', data.name); set('tDisease', data.disease); set('tDept', Echo.T(data.dept)); set('tBed', data.bed);
+    set('tDays', Echo.daysText(days)); set('tCode', code); set('tStart', Echo.fmt(startD)); set('tEnd', Echo.fmt(endD));
+  }
+  render();
+  document.addEventListener('echo:lang', render);
+  const badge = document.getElementById('tStatus');
+  badge.textContent = { active: 'Active', ended: 'Ended', cancelled: 'Cancelled' }[state];
+  badge.classList.add(state);
+  if (!params.get('new') || state !== 'active') { document.getElementById('tkTitle').textContent = 'Your booking'; }
+  if (state !== 'active') { // التذكرة الملغية أو المنتهية ملهاش QR
+    document.getElementById('tkStub').hidden = true;
+    document.getElementById('tk').classList.add('no-stub');
+    document.getElementById('printBtn').hidden = true;
+    return;
+  }
+  document.getElementById('barcodeCode').textContent = code;
+  const en = function (d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const startTxt = en(startD), endTxt = en(endD);
+  const lines = [ // البيانات اللي جوه الـ QR (زي ما هي)
+  'Echo Hospital - Admission Ticket',
+  'Booking code: ' + code,
+  'Patient: ' + (data.name || '-'),
+  'Disease: ' + (data.disease || '-'),
+  'Department: ' + (data.dept || '-'),
+  'Bed number: ' + (data.bed || '-'),
+  'Duration: ' + (days === 1 ? '1 day' : days + ' days'),
+  'Start date: ' + startTxt,
+  'End date: ' + endTxt
+  ];
+  try { // نرسم الـ QR
+  const qr = new QRCodeLib(-1, 0); // -1 = المكتبة تختار الحجم تلقائي، 0 = مستوى تصحيح أخطاء M
+  qr.addData(unescape(encodeURIComponent(lines.join('\n')))); // نحوّل النص UTF-8 عشان الاسم العربي يتقرا صح
+  qr.make(); // نبني الـ QR
+  const size = qr.getModuleCount(); // عدد المربعات في الصف الواحد
+  const quiet = 2; // هامش أبيض حوالين الـ QR
+  let path = ''; // مسار الرسم
+  for (let r = 0; r < size; r++) { // لكل صف
+  for (let c = 0; c < size; c++) { // ولكل عمود
+  if (qr.isDark(r, c)) { path += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z'; } // لو المربع غامق نرسمه
+  }
+  }
+  const total = size + quiet * 2; // الحجم الكلي مع الهامش
+  const svg = document.getElementById('qrSvg'); // عنصر الـ SVG
+  svg.setAttribute('viewBox', '0 0 ' + total + ' ' + total); // نظبط المقاس
+  svg.innerHTML = '<rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + path + '" fill="#0B2A47" shape-rendering="crispEdges"/>'; // خلفية بيضا + المربعات الغامقة
+  } catch (e) { document.getElementById('qrBox').hidden = true; } // لو حصل خطأ نخفي الكارت بدل ما يبان مكسور
+  })();
+</script>
+</body> <!-- نهاية محتوى الصفحة -->
+</html> <!-- نهاية ملف الـ HTML -->

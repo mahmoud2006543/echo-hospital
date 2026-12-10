@@ -1,0 +1,69 @@
+<!DOCTYPE html> <!-- بيعرّف المتصفح إن الملف ده HTML5 -->
+<html lang="en"> <!-- بداية الصفحة، واللغة إنجليزي -->
+<head> <!-- بداية الجزء اللي فيه إعدادات الصفحة (مش بيظهر للمستخدم) -->
+<meta charset="UTF-8"> <!-- ترميز الحروف UTF-8 عشان الرموز والحروف تظهر صح -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- يخلي الصفحة تظبط على عرض شاشة الموبايل -->
+<title>My bookings · Echo Hospital</title> <!-- العنوان اللي بيظهر في تبويب المتصفح -->
+<link rel="stylesheet" href="style.css"> <!-- بيربط ملف التنسيق style.css بالصفحة -->
+<script src="auth.js"></script> <!-- نظام الحسابات -->
+<script>EchoAuth.requireLogin();</script> <!-- لو مش مسجّل دخول يرجع لصفحة الدخول -->
+<script src="app.js"></script> <!-- الدارك مود واللغة والحجوزات -->
+</head> <!-- نهاية جزء الإعدادات -->
+<body> <!-- بداية المحتوى اللي بيظهر في الصفحة -->
+<header class="site-header"> <!-- الهيدر (الشريط العلوي) -->
+  <div class="container nav"> <!-- حاوية بتوسّط المحتوى وبترتبه جنب بعض -->
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Echo</a> <!-- لوجو (علامة +) واسم Echo، وبيرجّعك للصفحة الرئيسية -->
+  </div> <!-- نهاية حاوية الهيدر -->
+</header> <!-- نهاية الهيدر -->
+<main class="container"> <!-- المحتوى الرئيسي للصفحة جوه حاوية متوسّطة -->
+<h1>My bookings</h1> <!-- عنوان الصفحة -->
+<h2 class="section-title">Current bookings</h2>
+<div class="bk-list" id="current"></div> <!-- الحجوزات السارية -->
+<h2 class="section-title">Previous bookings</h2>
+<div class="bk-list" id="previous"></div> <!-- المنتهية والملغية -->
+<p class="center bk-new"><a class="btn btn-ghost" href="departments.html">Book another bed</a></p>
+</main> <!-- نهاية المحتوى الرئيسي -->
+<footer class="site-footer"> <!-- الفوتر (الشريط السفلي) -->
+  <div class="container"> <!-- حاوية بتوسّط محتوى الفوتر -->
+    <p><strong>Echo</strong> · Tech Support: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · 01068864274</p> <!-- بيانات الدعم الفني (كلمة Support نص عادي، والإيميل بيفتح برنامج البريد) -->
+  </div> <!-- نهاية حاوية الفوتر -->
+</footer> <!-- نهاية الفوتر -->
+<script> // عرض الحجوزات وإلغاؤها
+  (function () {
+  function el(tag, cls, text) { const x = document.createElement(tag); if (cls) { x.className = cls; } if (text !== undefined) { x.textContent = text; } return x; }
+  function card(b) {
+    const state = Echo.status(b);
+    const c = el('article', 'card bk');
+    const head = el('div', 'bk-head');
+    head.append(el('strong', '', Echo.T(b.dept) + ' · ' + Echo.T('Bed') + ' ' + b.bed), el('span', 'status ' + state, Echo.T({ active: 'Active', ended: 'Ended', cancelled: 'Cancelled' }[state])));
+    const info = el('p', 'muted', b.name + ' · ' + b.id);
+    const dates = el('p', 'muted', Echo.fmt(Echo.toDate(b.start)) + ' – ' + Echo.fmt(Echo.endDate(b)) + ' · ' + Echo.daysText(b.days));
+    const actions = el('div', 'bk-actions');
+    const view = el('a', 'btn btn-ghost', Echo.T('View ticket')); view.href = 'ticket.html?id=' + encodeURIComponent(b.id);
+    actions.append(view);
+    if (state === 'active') {
+      const cancel = el('button', 'btn btn-danger', Echo.T('Cancel booking')); cancel.type = 'button';
+      cancel.addEventListener('click', function () {
+        if (confirm(Echo.T('Cancel this booking? The bed will become available again.'))) { Echo.cancel(b.id); render(); }
+      });
+      actions.append(cancel);
+    }
+    c.append(head, info, dates, actions);
+    c.setAttribute('data-no-i18n', '');
+    return c;
+  }
+  function render() {
+    const list = Echo.mine();
+    [['current', true, 'No current bookings.'], ['previous', false, 'No previous bookings.']].forEach(function (g) {
+      const box = document.getElementById(g[0]);
+      const items = list.filter(function (b) { return (Echo.status(b) === 'active') === g[1]; });
+      box.replaceChildren.apply(box, items.length ? items.map(card) : [el('p', 'muted', g[2])]);
+    });
+  }
+  document.addEventListener('echo:lang', render);
+  window.addEventListener('pageshow', render);
+  render();
+  })();
+</script>
+</body> <!-- نهاية محتوى الصفحة -->
+</html> <!-- نهاية ملف الـ HTML -->

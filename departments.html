@@ -1,0 +1,65 @@
+<!DOCTYPE html> <!-- بيعرّف المتصفح إن الملف ده HTML5 -->
+<html lang="en"> <!-- بداية الصفحة، واللغة إنجليزي -->
+<head> <!-- بداية الجزء اللي فيه إعدادات الصفحة (مش بيظهر للمستخدم) -->
+<meta charset="UTF-8"> <!-- ترميز الحروف UTF-8 عشان الرموز والحروف تظهر صح -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- يخلي الصفحة تظبط على عرض شاشة الموبايل -->
+<title>Departments · Echo Hospital</title> <!-- العنوان اللي بيظهر في تبويب المتصفح -->
+<link rel="stylesheet" href="style.css"> <!-- بيربط ملف التنسيق style.css بالصفحة -->
+<script src="auth.js"></script> <!-- نظام الحسابات -->
+<script>EchoAuth.requireLogin();</script> <!-- لو مش مسجّل دخول يرجع لصفحة الدخول -->
+<script src="app.js"></script> <!-- الدارك مود واللغة والحجوزات -->
+</head> <!-- نهاية جزء الإعدادات -->
+<body> <!-- بداية المحتوى اللي بيظهر في الصفحة -->
+<header class="site-header"> <!-- الهيدر (الشريط العلوي) -->
+  <div class="container nav"> <!-- حاوية بتوسّط المحتوى وبترتبه جنب بعض -->
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Echo</a> <!-- لوجو (علامة +) واسم Echo، وبيرجّعك للصفحة الرئيسية -->
+  </div> <!-- نهاية حاوية الهيدر -->
+</header> <!-- نهاية الهيدر -->
+<main class="container"> <!-- المحتوى الرئيسي للصفحة جوه حاوية متوسّطة -->
+<ol class="steps" aria-label="Booking progress"> <!-- شريط خطوات الحجز (قائمة مرقمة) -->
+  <li class="current"><span>1</span>Department</li> <!-- 1) Department: الخطوة الحالية -->
+  <li class=""><span>2</span>Bed &amp; duration</li> <!-- 2) Bed & duration: خطوة لسه ماجتش -->
+  <li class=""><span>3</span>Patient details</li> <!-- 3) Patient details: خطوة لسه ماجتش -->
+  <li class=""><span>4</span>Ticket</li> <!-- 4) Ticket: خطوة لسه ماجتش -->
+</ol> <!-- نهاية شريط الخطوات -->
+<h1>Choose a department <span class="pill">92 beds</span></h1> <!-- عنوان الصفحة + شارة بإجمالي عدد الأسرّة -->
+<div class="grid-3"> <!-- شبكة كروت الأقسام (3 أعمدة) -->
+  <a class="card dept dept-cardiology" href="beds.html?dept=Cardiology"> <!-- كارت قسم Cardiology؛ اللينك بيبعت اسم القسم لصفحة الأسرّة (dept=Cardiology) -->
+    <span class="dept-count">20</span> <!-- عدد أسرّة القسم -->
+    <span class="dept-name">Cardiology</span> <!-- اسم القسم -->
+    <span class="dept-cta">beds · <u>Select</u></span> <!-- نص يدعوك تختار القسم -->
+  </a> <!-- نهاية الكارت -->
+  <a class="card dept dept-surgery" href="beds.html?dept=Surgery"> <!-- كارت قسم Surgery؛ اللينك بيبعت اسم القسم لصفحة الأسرّة (dept=Surgery) -->
+    <span class="dept-count">15</span> <!-- عدد أسرّة القسم -->
+    <span class="dept-name">Surgery</span> <!-- اسم القسم -->
+    <span class="dept-cta">beds · <u>Select</u></span> <!-- نص يدعوك تختار القسم -->
+  </a> <!-- نهاية الكارت -->
+  <a class="card dept dept-orthopedics" href="beds.html?dept=Orthopedics"> <!-- كارت قسم Orthopedics؛ اللينك بيبعت اسم القسم لصفحة الأسرّة (dept=Orthopedics) -->
+    <span class="dept-count">10</span> <!-- عدد أسرّة القسم -->
+    <span class="dept-name">Orthopedics</span> <!-- اسم القسم -->
+    <span class="dept-cta">beds · <u>Select</u></span> <!-- نص يدعوك تختار القسم -->
+  </a> <!-- نهاية الكارت -->
+  <a class="card dept dept-internal" href="beds.html?dept=Internal%20Medicine"> <!-- كارت قسم Internal Medicine؛ اللينك بيبعت اسم القسم لصفحة الأسرّة (dept=Internal Medicine) -->
+    <span class="dept-count">7</span> <!-- عدد أسرّة القسم -->
+    <span class="dept-name">Internal Medicine</span> <!-- اسم القسم -->
+    <span class="dept-cta">beds · <u>Select</u></span> <!-- نص يدعوك تختار القسم -->
+  </a> <!-- نهاية الكارت -->
+  <a class="card dept dept-emergency" href="beds.html?dept=Emergency"> <!-- كارت قسم Emergency؛ اللينك بيبعت اسم القسم لصفحة الأسرّة (dept=Emergency) -->
+    <span class="dept-count">30</span> <!-- عدد أسرّة القسم -->
+    <span class="dept-name">Emergency</span> <!-- اسم القسم -->
+    <span class="dept-cta">beds · <u>Select</u></span> <!-- نص يدعوك تختار القسم -->
+  </a> <!-- نهاية الكارت -->
+  <a class="card dept dept-dermatology" href="beds.html?dept=Dermatology"> <!-- كارت قسم Dermatology؛ اللينك بيبعت اسم القسم لصفحة الأسرّة (dept=Dermatology) -->
+    <span class="dept-count">10</span> <!-- عدد أسرّة القسم -->
+    <span class="dept-name">Dermatology</span> <!-- اسم القسم -->
+    <span class="dept-cta">beds · <u>Select</u></span> <!-- نص يدعوك تختار القسم -->
+  </a> <!-- نهاية الكارت -->
+</div> <!-- نهاية شبكة الأقسام -->
+</main> <!-- نهاية المحتوى الرئيسي -->
+<footer class="site-footer"> <!-- الفوتر (الشريط السفلي) -->
+  <div class="container"> <!-- حاوية بتوسّط محتوى الفوتر -->
+    <p><strong>Echo</strong> · Tech Support: <a href="mailto:my856181@gmail.com">my856181@gmail.com</a> · 01068864274</p> <!-- بيانات الدعم الفني (كلمة Support نص عادي، والإيميل بيفتح برنامج البريد) -->
+  </div> <!-- نهاية حاوية الفوتر -->
+</footer> <!-- نهاية الفوتر -->
+</body> <!-- نهاية محتوى الصفحة -->
+</html> <!-- نهاية ملف الـ HTML -->
